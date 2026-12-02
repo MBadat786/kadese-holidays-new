@@ -716,7 +716,7 @@ Thank you.`;
 
 
             const emailAddress =
-                "kadeseholiday@kadese.co.za";
+                "reservations@kadeseholidays.co.za";
 
 
             const subject =
