@@ -623,7 +623,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let bookingMessage =
 `Hi Kadese Holidays,
 
-I'd like to enquire about a stay at Kadese Holiday North Beach.
+I'd like to enquire about a stay at Kadese Holidays North Beach.
 
 BOOKING REQUEST
 
