@@ -534,14 +534,16 @@ img {
 @media (prefers-reduced-motion: reduce) {
 
     .loader-name,
+    .logo-piece,
+    .loader-sub,
+    .logo-sub-piece,
     .loader-location,
     .loader-line::after,
     .site-loader::before,
     .site-loader::after {
         animation: none;
-
         opacity: 1;
-
+        filter: none;
         transform: none;
     }
 
