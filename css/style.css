@@ -7099,73 +7099,93 @@ body.page-loaded
 
 .live-booking-option {
     position: relative;
-
-    margin-top: 45px;
-    padding-top: 38px;
-
+    margin: 0 0 30px;
+    padding: 25px 22px 22px;
     text-align: center;
-
-    border-top: 1px solid var(--line);
+    background: #f7f2e9;
+    border: 1px solid rgba(190, 139, 57, .28);
 }
 
 .live-booking-option > span {
-    position: absolute;
-
-    top: -8px;
-    left: 50%;
-
-    padding: 0 14px;
-
-    transform: translateX(-50%);
-
-    background: var(--white);
-
-    color: #aaa;
-
-    font-size: 7px;
-    font-weight: 600;
-
-    letter-spacing: .15em;
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #a87527;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .16em;
 }
 
 .live-booking-option p {
+    max-width: 340px;
+    margin: 0 auto;
     color: var(--muted);
-
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 300;
+    line-height: 1.7;
 }
 
 .live-booking-option a {
     width: 100%;
-
-    min-height: 64px;
-
+    min-height: 62px;
     margin-top: 18px;
-    padding: 0 22px;
-
+    padding: 14px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    border: 1px solid var(--navy);
-
-    color: var(--navy);
-
-    font-size: 9px;
-    font-weight: 600;
-
+    gap: 12px;
+    background: #b98232;
+    border: 1px solid #b98232;
+    box-shadow: 0 8px 20px rgba(185, 130, 50, .18);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: .08em;
+    letter-spacing: .07em;
+    transition: background .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease), transform .3s var(--ease);
+}
 
-    transition:
-        background .3s var(--ease),
-        color .3s var(--ease);
+.live-booking-option a span {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-align: left;
+}
+
+.live-booking-option a span i {
+    font-size: 17px;
+}
+
+.live-booking-option a > i {
+    flex: 0 0 auto;
+    font-size: 12px;
 }
 
 .live-booking-option a:hover {
     background: var(--navy);
-
+    border-color: var(--navy);
+    box-shadow: 0 10px 24px rgba(16, 43, 53, .18);
     color: var(--white);
+    transform: translateY(-2px);
+}
+
+.request-form-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 28px;
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: .11em;
+    text-align: center;
+}
+
+.request-form-divider::before,
+.request-form-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--line);
 }
 
 
