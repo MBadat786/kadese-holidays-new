@@ -177,35 +177,62 @@ img {
 
 .loader-name {
     position: relative;
-
-    display: block;
-
-    overflow: hidden;
-
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
     color: var(--white);
-
     font-family: var(--serif);
-
     font-size: clamp(42px, 6vw, 72px);
     font-weight: 400;
-
     line-height: 1;
-
-    letter-spacing: .22em;
-
-    padding-left: .22em;
-
-    opacity: 0;
-
-    transform:
-        translateY(25px);
-
-    animation:
-        kadeseReveal .8s
-        .28s
-        var(--ease)
-        forwards;
+    letter-spacing: .16em;
+    padding-left: .16em;
 }
+
+.logo-piece {
+    display: inline-block;
+    opacity: 0;
+    transform: translate3d(var(--piece-x), var(--piece-y), 0) rotate(var(--piece-r)) scale(.72);
+    transform-origin: center;
+    animation: logoPieceAssemble .72s cubic-bezier(.2,.75,.25,1.15) calc(.18s + var(--piece-delay)) forwards;
+}
+
+.piece-1 { --piece-x: -55px; --piece-y: -34px; --piece-r: -28deg; --piece-delay: 0s; }
+.piece-2 { --piece-x: 34px; --piece-y: -52px; --piece-r: 22deg; --piece-delay: .09s; }
+.piece-3 { --piece-x: -28px; --piece-y: 48px; --piece-r: -18deg; --piece-delay: .18s; }
+.piece-4 { --piece-x: 52px; --piece-y: 28px; --piece-r: 30deg; --piece-delay: .27s; }
+.piece-5 { --piece-x: -42px; --piece-y: -25px; --piece-r: -24deg; --piece-delay: .36s; }
+.piece-6 { --piece-x: 38px; --piece-y: 42px; --piece-r: 20deg; --piece-delay: .45s; }
+
+.loader-sub {
+    display: flex;
+    justify-content: center;
+    gap: .28em;
+    margin-top: 13px;
+    padding-left: .28em;
+    color: rgba(255,255,255,.72);
+    font-family: var(--sans);
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: .28em;
+}
+
+.logo-sub-piece {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(12px) scale(.8);
+    animation: logoSubAssemble .42s ease-out calc(.92s + var(--sub-delay)) forwards;
+}
+
+.piece-1.logo-sub-piece { --sub-delay: 0s; }
+.piece-2.logo-sub-piece { --sub-delay: .045s; }
+.piece-3.logo-sub-piece { --sub-delay: .09s; }
+.piece-4.logo-sub-piece { --sub-delay: .135s; }
+.piece-5.logo-sub-piece { --sub-delay: .18s; }
+.piece-6.logo-sub-piece { --sub-delay: .225s; }
+.piece-7.logo-sub-piece { --sub-delay: .27s; }
+.piece-8.logo-sub-piece { --sub-delay: .315s; }
 
 
 /* =========================================================
@@ -341,6 +368,31 @@ img {
    ANIMATIONS
    ========================================================= */
 
+@keyframes logoPieceAssemble {
+    0% {
+        opacity: 0;
+        filter: blur(5px);
+        transform: translate3d(var(--piece-x), var(--piece-y), 0) rotate(var(--piece-r)) scale(.72);
+    }
+    72% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translate3d(0, 0, 0) rotate(0) scale(1.06);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translate3d(0, 0, 0) rotate(0) scale(1);
+    }
+}
+
+@keyframes logoSubAssemble {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
 @keyframes kadeseReveal {
 
     0% {
@@ -452,10 +504,12 @@ img {
 
     .loader-name {
         font-size: 44px;
+        letter-spacing: .16em;
+        padding-left: .16em;
+    }
 
-        letter-spacing: .18em;
-
-        padding-left: .18em;
+    .loader-sub {
+        font-size: 7px;
     }
 
     .loader-line {
