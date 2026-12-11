@@ -7315,7 +7315,19 @@ body.page-loaded
     /* Live option */
 
     .live-booking-option {
-        margin-top: 40px;
+        margin: 0 0 25px;
+        padding: 22px 16px 18px;
+    }
+
+    .live-booking-option a {
+        min-height: 58px;
+        padding: 12px;
+        font-size: 9px;
+    }
+
+    .request-form-divider {
+        font-size: 7px;
+        letter-spacing: .07em;
     }
 
 }
